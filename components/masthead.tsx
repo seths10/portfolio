@@ -6,44 +6,36 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { pages } from "@/config/site";
 
-type Aim = { n: number; w: number; live: boolean; glide: boolean };
+const strokes = ["M2 4.4Q48 6.6 98 2.6", "M2 5.2C30 3.4 64 5.4 98 3.2", "M2 3.8Q56 5.8 98 3.6"];
 
 function Links({ path, onPick }: { path: string; onPick?: () => void }) {
   const [picked, setPicked] = useState<string>();
-  const [aim, setAim] = useState<Aim>();
   useEffect(() => setPicked(undefined), [path]);
 
-  const active = pages.findIndex(({ href }) => href === (picked ?? path));
-  const point = (n: number, link: HTMLElement) => {
-    const w = (link.firstElementChild as HTMLElement).offsetWidth;
-    setAim((a) => ({ n, w, live: true, glide: !!a?.live }));
-  };
-  const rest = () => setAim((a) => a && { ...a, live: false });
+  const active = picked ?? path;
   const pick = (e: MouseEvent, href: string) => {
     if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) setPicked(href);
     onPick?.();
   };
 
   return (
-    <ul
-      className="nav-list"
-      data-active={active >= 0}
-      data-aim={aim?.live ? (aim.glide ? "glide" : "jump") : undefined}
-      style={{ "--i": Math.max(active, 0), "--h": aim?.n ?? 0, "--w": `${aim?.w ?? 0}px` } as CSSProperties}
-      onPointerLeave={rest}
-      onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node | null) && rest()}
-    >
+    <ul className="nav-list">
       {pages.map(({ href, label }, n) => (
         <li key={href} style={{ "--n": n } as CSSProperties}>
           <Link
             href={href}
-            className={n === active ? "on" : undefined}
+            className={href === active ? "on" : undefined}
             aria-current={href === path ? "page" : undefined}
-            onPointerEnter={(e) => point(n, e.currentTarget)}
-            onFocus={(e) => point(n, e.currentTarget)}
             onClick={(e) => pick(e, href)}
           >
-            <span>{label}</span>
+            <span>
+              {label}
+              <span className="nav-line" aria-hidden>
+                <svg viewBox="0 0 100 8" preserveAspectRatio="none">
+                  <path d={strokes[n % strokes.length]} />
+                </svg>
+              </span>
+            </span>
           </Link>
         </li>
       ))}

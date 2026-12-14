@@ -1,4 +1,5 @@
-import { ArrowUpRight, BookOpen, GraduationCap, Trophy } from "lucide-react";
+import type { CSSProperties } from "react";
+import { ArrowUpRight, BookOpen, Trophy } from "lucide-react";
 import Link from "next/link";
 import { pageMetadata, siteConfig } from "@/config/site";
 import { certifications, studies } from "@/lib/data";
@@ -21,15 +22,21 @@ export default function Academics() {
         <h1>Academics<span>.</span></h1>
       </header>
       <section className="degree">
-        <div>
-          <GraduationCap size={34} aria-hidden />
-          <div className="caption">Oct 2019 – Dec 2023</div>
-          <h2>B.Sc. Computer Science</h2>
+        <div className="degree-head">
+          <div>
+            <div className="caption">Oct 2019 – Dec 2023</div>
+            <h2>B.Sc. Computer Science</h2>
+          </div>
           <p>University of Cape Coast, Ghana</p>
         </div>
-        <div>
-          <div className="caption">Final-year team project · 2023</div>
-          <h3>Bus Tracking System</h3>
+        <div className="years" aria-hidden>
+          {[2020, 2021, 2022, 2023].map((year, i) => <span key={year} style={{ "--m": 3 + i * 12 } as CSSProperties}>{year}</span>)}
+        </div>
+        <div className="degree-project">
+          <div>
+            <div className="caption">Final-year team project · 2023</div>
+            <h3>Bus Tracking System</h3>
+          </div>
           <p>We built a live map so students could see where campus buses were. GPS devices sent positions over LoRaWAN to a Raspberry Pi gateway, then to a Node.js server and a React map.</p>
           {bus?.href && <a className="archive-link" href={bus.href}>View project code <ArrowUpRight size={17} /></a>}
         </div>
