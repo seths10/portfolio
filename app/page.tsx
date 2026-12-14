@@ -6,11 +6,13 @@ import { Platform } from "@/components/platform";
 import { Studies } from "@/components/studies";
 import { pageMetadata, siteConfig } from "@/config/site";
 import { experiences } from "@/lib/data";
-import { merged, inReview } from "@/lib/contributions";
+import { getOpenSource } from "@/lib/github";
 
+export const revalidate = 3600;
 export const metadata = pageMetadata("/", "Seth Addo | Software engineer & co-founder", siteConfig.description);
 
-export default function Home() {
+export default async function Home() {
+  const { counts } = await getOpenSource();
   return (
     <>
       <section className="hero">
@@ -40,7 +42,7 @@ export default function Home() {
           <h2>Open source</h2>
           <Link className="more" href="/open-source">All contributions <ArrowRight /></Link>
         </div>
-        <p>{merged.length} merged pull requests and {inReview.length} in review, including work on WordPress, Pylint and Yarn.</p>
+        <p>{counts.merged} merged pull requests and {counts.inReview} in review, including work on WordPress, Pylint and rust-anything.</p>
       </section>
       <section className="block-section">
         <div className="bar">

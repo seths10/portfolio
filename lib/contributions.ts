@@ -5,6 +5,22 @@ export type Contribution = {
   highlight?: string;
 };
 
+export const ossConfig = {
+  author: "seths10",
+  excludedOwners: ["seths10", "MySapienta", "sailboat-labs"],
+  excludedRepos: ["arkhurst/ticket-app", "knocksto/git-training", "google/it-cert-automation-practice"],
+  highlights: [
+    "https://github.com/WordPress/gutenberg/pull/88562",
+    "https://github.com/pylint-dev/pylint/pull/11940",
+    "https://github.com/erkamyaman/rust-anything/pull/2282",
+    "https://github.com/ShisatoYano/AutonomousVehicleControlBeginnersGuide/pull/453",
+    "https://github.com/codse/animata/pull/193",
+  ],
+  snapshotDate: "2026-12-14",
+};
+
+// Notes for known PRs, and the fallback list when GitHub is unavailable.
+
 export const merged: Contribution[] = [
   { repo: "WordPress/gutenberg", number: 88562, highlight: "WordPress · Gutenberg", change: "Kept the poster image when switching between Video and Cover blocks. Added two tests." },
   { repo: "pylint-dev/pylint", number: 11940, highlight: "Pylint", change: "Stopped a false warning when a private import is used only as a type hint for a positional-only parameter." },
