@@ -16,6 +16,8 @@ export const pages = [
   { href: "/", label: "Home" },
   { href: "/projects", label: "Projects" },
   { href: "/experience", label: "Experience" },
+  { href: "/academics", label: "Academics" },
+  { href: "/open-source", label: "Open source" },
   { href: "/memo", label: "Community" },
 ];
 

@@ -130,8 +130,8 @@ export const skills = {
 };
 
 export const certifications = [
-  ["Foundations: Data, Data, Everywhere", "Google", "May 2021", "CBHF8NPGWKJU"],
-  ["Machine Learning", "Stanford Online · Andrew Ng", "Feb 2021", "WC85W27MD2DR"],
-  ["Crash Course on Python", "Google", "Oct 2020", "84EAE2F6Y2F4"],
-  ["AI For Everyone", "DeepLearning.AI", "Jun 2020", "7EPEURJQV3ZU"],
+  ["Foundations: Data, Data, Everywhere", "Google", "May 2021", "84EAE2F6Y2F4"],
+  ["Machine Learning", "Stanford Online · Andrew Ng", "Feb 2021", "CBHF8NPGWKJU"],
+  ["Crash Course on Python", "Google", "Oct 2020", "7EPEURJQV3ZU"],
+  ["AI For Everyone", "DeepLearning.AI", "Jun 2020", "WC85W27MD2DR"],
 ];
