@@ -67,3 +67,87 @@
     @apply bg-background text-foreground;
   }
 }
+
+:root {
+  --paper: #f8f7f2;
+  --text: #191a1e;
+  --secondary-text: #55575d;
+  --rule: #d7d6ce;
+  --ink: #204dde;
+  --wash: #e7edff;
+  --surface: #fffefa;
+}
+.dark {
+  --paper: #18191b;
+  --text: #f6f5ee;
+  --secondary-text: #bebfc4;
+  --rule: #404145;
+  --ink: #91afff;
+  --wash: #222e4a;
+  --surface: #212225;
+}
+body { background: var(--paper); color: var(--text); font-family: var(--font-geist-sans), sans-serif; }
+.sheet { width: min(1100px, 88%); margin-inline: auto; }
+main:focus { outline: none; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+::selection { background: #244ee8; color: white; }
+.skip { position: absolute; left: 5%; top: -100px; background: var(--paper); padding: 12px; z-index: 3; }
+.skip:focus { top: 12px; }
+a, button, summary { touch-action: manipulation; }
+.masthead, footer, .links, .brand, nav, .bar, .more, .pill, .links a { display: flex; align-items: center; }
+.masthead, footer, .bar { justify-content: space-between; gap: 20px; }
+.masthead { min-height: 88px; border-bottom: 1px solid var(--rule); }
+.brand, footer strong { font-weight: 700; letter-spacing: -.055em; font-size: 23px; gap: 10px; }
+nav { gap: clamp(20px, 3vw, 40px); margin-left: auto; margin-right: 18px; }
+nav a, .more, .links a, .pill, summary { font-size: 15px; font-weight: 550; min-height: 44px; }
+nav a { display: grid; place-items: center; color: var(--secondary-text); }
+.ink, .brand svg, [aria-current], .more, summary { color: var(--ink); }
+.round { border: 1px solid var(--rule); width: 44px; height: 44px; display: grid; place-items: center; border-radius: 100%; }
+.links { gap: 24px; flex-wrap: wrap; }
+.links a, .more { gap: 5px; }
+.links svg, .more svg { width: 17px; height: 17px; }
+.pill { gap: 14px; border-radius: 99px; background: var(--text); color: var(--paper); padding: 13px 21px; }
+.links .pill { gap: 15px; }
+footer { border-top: 1px solid var(--rule); padding: 30px 0 44px; margin-top: 80px; }
+footer .links { margin-left: auto; margin-right: 12px; }
+h1, h2, h3 { font-weight: 620; letter-spacing: -.05em; line-height: 1.08; text-wrap: balance; }
+h1 { font-size: clamp(48px, 7.6vw, 88px); }
+h2 { font-size: clamp(30px, 3.5vw, 44px); }
+h3 { font-size: clamp(23px, 2.5vw, 32px); }
+p, dd { color: var(--secondary-text); line-height: 1.65; }
+p a, dd a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.kicker { font: 500 12px/1.5 var(--font-geist-mono), monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+.intro { padding: 72px 0 54px; }
+.intro h1 { margin: 14px 0 20px; }
+.intro p { font-size: clamp(17px, 2vw, 21px); max-width: 620px; }
+.block-section { border-top: 1px solid var(--rule); padding-top: 32px; margin-top: 72px; }
+.bar { margin-bottom: 30px; }
+.bar .more { flex-shrink: 0; }
+.list-row { display: grid; grid-template-columns: 1fr 2fr; gap: 18px; padding: 22px 0; border-bottom: 1px solid var(--rule); }
+.list-row:last-child { border: 0; }
+.list-row strong, dt { font-weight: 600; }
+.list-row p + p { margin-top: 10px; }
+.list-row .links { margin-top: 8px; }
+.list-row h3 { margin-bottom: 8px; }
+summary { cursor: pointer; padding: 10px 0; }
+@media (hover: hover) {
+  nav a:hover, .links a:not(.pill):hover, .round:hover, a.list-row:hover strong { color: var(--ink); }
+  .more:hover, summary:hover, p a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .pill:hover { background: var(--ink); }
+}
+@media (max-width: 760px) {
+  .sheet { width: calc(100% - 40px); }
+  .masthead, footer { flex-wrap: wrap; gap: 6px; padding: 16px 0 6px; }
+  .brand, footer strong { font-size: 21px; }
+  nav, footer .links { order: 3; width: 100%; margin: 0; gap: 8px; justify-content: space-between; }
+  footer { padding-bottom: 24px; margin-top: 48px; }
+  nav a, .links a, .more { font-size: 14px; }
+  .bar { gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+  .list-row { grid-template-columns: 1fr; gap: 8px; }
+  .intro { padding: 40px 0; }
+  .block-section { margin-top: 44px; padding-top: 24px; }
+}
+@media (max-width: 360px) {
+  nav a { font-size: 12px; }
+  .sheet { width: calc(100% - 32px); }
+}
