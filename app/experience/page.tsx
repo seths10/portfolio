@@ -13,7 +13,7 @@ export default function ExperiencePage() {
         <h1>Experience<span className="ink">.</span></h1>
         <p>My first engineering internship involved drawing office floor plans in SVG. Today I build AI tools for schools, researchers and investors.</p>
       </header>
-      <section className="border-t border-[var(--rule)]">
+      <section className="dash-top">
         <h2 className="sr-only">Work history</h2>
         {experiences.map(job => (
           <article key={job.id} className="list-row">

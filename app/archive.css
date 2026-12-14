@@ -14,7 +14,7 @@
 .archive strong { font-size: 18px; letter-spacing: -.025em; font-weight: 650; overflow-wrap: anywhere; }
 .archive p { max-width: 73ch; }
 .archive p + p { margin-top: 12px; }
-.archive details { padding: 12px 0; border-block: 1px solid var(--archive-line); margin-top: 28px; }
+.archive details { padding: 12px 0; border-block: .5px solid var(--archive-line); margin-top: 28px; }
 .archive details p { padding-bottom: 12px; }
 .archive-link, .counts, .counts a, .state { display: flex; align-items: center; gap: 8px; }
 .archive-link, .counts a { min-height: 44px; width: fit-content; font-weight: 600; font-size: 15px; }
@@ -24,11 +24,12 @@
 .degree svg { margin-bottom: 24px; }
 .degree h2 { font-size: clamp(27px, 2.6vw, 36px); margin: 12px 0; }
 .interests { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.awards li, .credential { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 16px; padding: 20px 0; border-top: 1px solid var(--archive-line); }
+.awards li, .credential { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 16px; padding: 20px 0; border-top: .5px solid var(--archive-line); }
 .awards svg, .credential svg { margin-top: 3px; width: 21px; }
 .counts { gap: 12px; margin-top: 24px; flex-wrap: wrap; }
 .counts a { padding: 0 16px; border: 1px solid var(--archive-line); border-radius: 999px; }
-.changes a { display: grid; grid-template-columns: 148px minmax(0, 1fr) 22px; gap: 16px; padding: 22px 0; border-top: 1px solid var(--archive-line); align-items: start; }
+.changes a { display: grid; grid-template-columns: 148px minmax(0, 1fr) 22px; gap: 16px; padding: 22px 0; border-top: .5px solid var(--archive-line); align-items: start; }
+.archive details, .awards li, .credential, .changes a, .degree > div + div { border-image: repeating-linear-gradient(90deg, var(--archive-line) 0 8px, transparent 0 16px) 1 0; }
 .changes .state { padding-top: 5px; }
 .changes .ref { white-space: nowrap; margin-left: 6px; }
 .changes p { margin-top: 4px; }
@@ -41,7 +42,7 @@
   .archive-head { padding: 28px 0; }
   .archive h2 { margin-bottom: 16px; }
   .degree, .interests { grid-template-columns: 1fr; gap: 26px; }
-  .degree > div + div { border-top: 1px solid var(--archive-line); padding-top: 22px; }
+  .degree > div + div { border-top: .5px solid var(--archive-line); padding-top: 22px; }
   .degree svg { margin-bottom: 12px; }
   .archive .caption, .archive .state { font-size: 11px; }
   .archive strong { font-size: 17px; }

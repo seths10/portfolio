@@ -105,7 +105,7 @@ footer, .bar { justify-content: space-between; gap: 20px; }
 .links svg, .more svg { width: 17px; height: 17px; }
 .pill { gap: 14px; border-radius: 99px; background: var(--text); color: var(--paper); padding: 13px 21px; }
 .links .pill { gap: 15px; }
-footer { border-top: 1px solid var(--rule); padding: 30px 0 44px; margin-top: 80px; }
+footer { border-top: .5px solid var(--rule); padding: 30px 0 44px; margin-top: 80px; }
 footer .links { margin-left: auto; margin-right: 12px; }
 h1, h2, h3 { font-weight: 620; letter-spacing: -.05em; line-height: 1.08; text-wrap: balance; }
 h1 { font-size: clamp(48px, 7.6vw, 88px); }
@@ -117,11 +117,13 @@ p a, dd a { color: var(--ink); text-decoration: underline; text-underline-offset
 .intro { padding: 72px 0 54px; }
 .intro h1 { margin: 14px 0 20px; }
 .intro p { font-size: clamp(17px, 2vw, 21px); max-width: 620px; }
-.block-section { border-top: 1px solid var(--rule); padding-top: 32px; margin-top: 72px; }
+.block-section { border-top: .5px solid var(--rule); padding-top: 32px; margin-top: 72px; }
 .bar { margin-bottom: 30px; }
 .bar .more { flex-shrink: 0; }
-.list-row { display: grid; grid-template-columns: 1fr 2fr; gap: 18px; padding: 22px 0; border-bottom: 1px solid var(--rule); }
+.list-row { display: grid; grid-template-columns: 1fr 2fr; gap: 18px; padding: 22px 0; border-bottom: .5px solid var(--rule); }
 .list-row:last-child { border: 0; }
+.dash-top { border-top: .5px solid var(--rule); }
+.hero, .platform, footer, .block-section, .list-row, .dash-top, .archive .archive-head + #merged { border-image: repeating-linear-gradient(90deg, var(--rule) 0 8px, transparent 0 16px) 1 0; }
 .list-row strong, dt { font-weight: 600; }
 .list-row p + p { margin-top: 10px; }
 .list-row .links { margin-top: 8px; }
@@ -155,7 +157,7 @@ summary { cursor: pointer; padding: 10px 0; }
 }
 .archive .degree .archive-link svg { margin: 0; }
 .archive .interests article { border-top: 2px solid var(--ink); padding-top: 18px; }
-.archive .archive-head + #merged { border-top: 1px solid var(--rule); padding-top: 32px; }
+.archive .archive-head + #merged { border-top: .5px solid var(--rule); padding-top: 32px; }
 .archive #review .state, .archive #review .state svg { color: var(--secondary-text); }
 
 .nav-list { position: relative; }

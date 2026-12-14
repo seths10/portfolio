@@ -4,7 +4,7 @@
   gap: 4%;
   align-items: center;
   padding: clamp(56px, 6vw, 84px) 0;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: .5px solid var(--rule);
   margin-bottom: 36px;
 }
 .hero h1 { font-size: clamp(72px, 8.8vw, 116px); letter-spacing: -.078em; margin: 12px 0; line-height: 1.04; font-weight: 660; }
@@ -83,7 +83,7 @@
   .hero .links svg { width: 14px; }
 }
 
-.platform { display: grid; gap: 24px; margin-bottom: 40px; padding-bottom: 36px; border-bottom: 1px solid var(--rule); }
+.platform { display: grid; gap: 24px; margin-bottom: 40px; padding-bottom: 36px; border-bottom: .5px solid var(--rule); }
 .platform .lead { max-width: 680px; font-size: 19px; line-height: 1.55; color: var(--text); }
 .platform .figures { display: flex; gap: 36px; }
 .platform .figures strong { display: block; font-size: 34px; letter-spacing: -.04em; line-height: 1.1; }
