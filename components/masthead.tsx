@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { Menu, Moon, Sun, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useTheme } from "next-themes";
 import { pages } from "@/config/site";
 
 function Links({ path, onPick }: { path: string; onPick?: () => void }) {
@@ -25,7 +24,6 @@ export function Masthead() {
   const menu = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
-  const { resolvedTheme, setTheme } = useTheme();
 
   useEffect(() => {
     const wide = matchMedia("(min-width: 1180px)");
@@ -47,10 +45,6 @@ export function Masthead() {
       <nav aria-label="Main" className="rail-nav">
         <Links path={path} />
       </nav>
-      <button className="round" aria-label="Toggle color theme" onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}>
-        <Sun className="hidden dark:block" size={19} aria-hidden />
-        <Moon className="dark:hidden" size={18} aria-hidden />
-      </button>
       <button
         ref={opener}
         type="button"

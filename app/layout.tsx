@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Providers } from "@/app/providers";
+import { Lamp } from "@/components/lamp";
 import { Masthead } from "@/components/masthead";
 import { siteConfig } from "@/config/site";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
@@ -41,6 +42,7 @@ export default function RootLayout({
           <a className="skip" href="#main">Skip to content</a>
           <div className="sheet">
             <Masthead />
+            <Lamp />
             <main id="main" tabIndex={-1}>{children}</main>
             <footer>
               <strong>Seth Addo<span className="ink">.</span></strong>
