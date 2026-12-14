@@ -40,7 +40,7 @@
 .viewer { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: #0e0f11; color: #f4f3ec; }
 .viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); animation: fade-in .25s ease-out; }
 .viewer::backdrop { background: #0e0f11; }
-.viewer :focus-visible { outline-color: #9db6ff; }
+.viewer :focus-visible { outline-color: #c4b5fd; }
 .viewer-bar { display: flex; align-items: center; justify-content: space-between; padding: 14px max(16px, 2vw); }
 .viewer-count { font: 500 13px/1 var(--font-geist-mono), monospace; letter-spacing: .08em; text-transform: uppercase; }
 .viewer-count span { color: #9b9ca1; }

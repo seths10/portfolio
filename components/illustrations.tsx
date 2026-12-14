@@ -23,15 +23,15 @@ function Platform() {
   const nodes = [[70, 40, "Fees"], [180, 28, "Results"], [290, 40, "Parents"], [70, 190, "Otti AI"], [180, 202, "Admin"], [290, 190, "LMS"]] as const;
   return (
     <>
-      <rect x="148" y="70" width="64" height="94" rx="12" fill="#fffef6" stroke="#173cb6" />
-      <path d="M170 78h20M172 154h16" stroke="#173cb6" />
-      <text x="180" y="113" fontSize="11" textAnchor="middle" fill="#173cb6" stroke="none">SMS</text>
-      <text x="180" y="130" fontSize="11" textAnchor="middle" fill="#173cb6" stroke="none">USSD</text>
+      <rect x="148" y="70" width="64" height="94" rx="12" fill="#fffef6" stroke="#5b21b6" />
+      <path d="M170 78h20M172 154h16" stroke="#5b21b6" />
+      <text x="180" y="113" fontSize="11" textAnchor="middle" fill="#5b21b6" stroke="none">SMS</text>
+      <text x="180" y="130" fontSize="11" textAnchor="middle" fill="#5b21b6" stroke="none">USSD</text>
       {nodes.map(([x, y, label]) => (
         <g key={label}>
           <path d={`M${x} ${y}L180 117`} strokeDasharray="4 4" opacity=".7" />
-          <rect x={x - 31} y={y - 13} width="62" height="26" rx="13" fill="#fffef6" stroke="#173cb6" />
-          <text x={x} y={y + 4} fontSize="11" textAnchor="middle" fill="#173cb6" stroke="none">{label}</text>
+          <rect x={x - 31} y={y - 13} width="62" height="26" rx="13" fill="#fffef6" stroke="#5b21b6" />
+          <text x={x} y={y + 4} fontSize="11" textAnchor="middle" fill="#5b21b6" stroke="none">{label}</text>
         </g>
       ))}
     </>
