@@ -1,25 +1,34 @@
-"use client";
-
-import { ArrowLeft } from "lucide-react";
-import { ProjectCard } from "@/components/ui/project-card";
+import { ArrowUpRight } from "lucide-react";
+import { Studies } from "@/components/studies";
+import { pageMetadata } from "@/config/site";
 import { projects } from "@/lib/data";
-import BottomNav from "@/components/ui/bottom-nav";
-import Link from "next/link";
+
+export const metadata = pageMetadata("/projects", "Projects", "How I built Otti, AI research tools and a campus bus tracker with my team. Explore smaller projects, live demos and source code.");
 
 export default function ProjectsPage() {
   return (
-    <div className="min-h-screen bg-gray-100 dark:bg-zinc-900 p-8">
-      <Link href="/" className="flex items-center text-zinc-600 dark:text-zinc-400 mb-8">
-        <ArrowLeft className="mr-2 h-4.5 w-5" /> Back to Home
-      </Link>
-      <h1 className="text-2xl font-semibold mb-8 text-center">Projects I&apos;ve worked on</h1>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 max-w-7xl mx-auto">
-        {projects.map((project, index) => (
-          <ProjectCard key={project.id} project={project} index={index} />
+    <>
+      <header className="intro">
+        <div className="kicker">01 / Projects</div>
+        <h1>Build notes<span className="ink">.</span></h1>
+        <p>From a photograph of a maths problem to a bus moving across a map, here’s how the pieces fit together.</p>
+      </header>
+      <Studies full />
+      <section className="block-section">
+        <h2 className="mb-4">Side projects</h2>
+        {projects.map(project => (
+          <article key={project.id} className="list-row">
+            <h3>{project.title}</h3>
+            <div>
+              <p>{project.description}</p>
+              <div className="links">
+                <a href={project.liveUrl}>Demo <span className="sr-only">of {project.title}</span><ArrowUpRight /></a>
+                <a href={project.githubUrl}>Code <span className="sr-only">for {project.title}</span><ArrowUpRight /></a>
+              </div>
+            </div>
+          </article>
         ))}
-      </div>
-
-      <BottomNav />
-    </div>
+      </section>
+    </>
   );
 }

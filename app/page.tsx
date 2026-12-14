@@ -1,26 +1,61 @@
-"use client";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowDown, ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
+import { Portrait } from "@/components/illustrations";
+import { Studies } from "@/components/studies";
+import { pageMetadata, siteConfig } from "@/config/site";
+import { experiences } from "@/lib/data";
 
-import BottomNav from "../components/ui/bottom-nav";
-import TypingText from "@/components/ui/typing-text";
-import VSCodeWindow from "@/components/ui/vscode-window";
+export const metadata = pageMetadata("/", "Seth Addo | Software engineer & co-founder", siteConfig.description);
 
 export default function Home() {
   return (
-    <main className="flex flex-col items-center bg-gray-100 dark:bg-zinc-900 justify-between min-h-screen py-10 px-4 lg:justify-start lg:pt-10">
-      <header className="w-full max-w-4xl mb-6">
-        <TypingText
-          className="text-zinc-700 text-center dark:text-white font-semibold text-xl tracking-wider"
-          repeat={false}
-          hideCursorOnComplete
-          text="eth."
-        />
-      </header>
-
-      <VSCodeWindow />
-
-      <div className="flex-grow"></div>
-
-      <BottomNav />
-    </main>
+    <>
+      <section className="hero">
+        <div>
+          <div className="kicker"><MapPin size={15} aria-hidden /> Accra, Ghana</div>
+          <h1>Seth Addo<span className="ink">.</span></h1>
+          <p className="role">Software engineer &amp; co-founder</p>
+          <p className="bio">I build AI tools for schools at MySapienta and for research teams at Antipodean Labs / MCB.</p>
+          <div className="links">
+            <a className="pill" href="#work">View work <ArrowDown /></a>
+            <a href={siteConfig.links.github}>GitHub <ArrowUpRight /></a>
+            <a href={siteConfig.links.linkedin}>LinkedIn <ArrowUpRight /></a>
+          </div>
+        </div>
+        <Portrait />
+      </section>
+      <section id="work" className="scroll-mt-6">
+        <div className="bar">
+          <h2>Selected work</h2>
+          <Link className="more" href="/projects">All projects <ArrowRight /></Link>
+        </div>
+        <Studies />
+      </section>
+      <section className="block-section">
+        <div className="bar">
+          <h2>Currently</h2>
+          <Link className="more" href="/experience">Full experience <ArrowRight /></Link>
+        </div>
+        {experiences.filter(job => job.present).map(job => (
+          <div key={job.id} className="list-row">
+            <span className="kicker">{job.joinDate} – Present</span>
+            <div><h3>{job.companyOrOrganization}</h3><p>{job.position}</p></div>
+          </div>
+        ))}
+      </section>
+      <section className="block-section">
+        <div className="bar">
+          <h2>Beyond the code</h2>
+          <Link className="more" href="/memo">Community &amp; writing <ArrowRight /></Link>
+        </div>
+        <p className="mb-6 max-w-2xl text-lg">At the University of Cape Coast, I led hands-on workshops for over 100 students. I also write about building things for the web.</p>
+        <div className="grid grid-cols-3 gap-2 sm:gap-5">
+          {[[1, "Workshop group in a lecture hall"], [11, "Students working together on laptops"], [5, "A technical session in a classroom"]].map(([id, alt]) => (
+            <Image key={id} className="aspect-[4/3] w-full rounded-lg object-cover" src={`/images/memo/${id}.jpg`} alt={String(alt)} width={420} height={315} sizes="(max-width: 760px) 31vw, 350px" />
+          ))}
+        </div>
+      </section>
+    </>
   );
 }
