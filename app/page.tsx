@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
 import { Portrait } from "@/components/illustrations";
+import { Platform } from "@/components/platform";
 import { Studies } from "@/components/studies";
 import { pageMetadata, siteConfig } from "@/config/site";
 import { experiences } from "@/lib/data";
@@ -17,7 +18,7 @@ export default function Home() {
           <div className="kicker"><MapPin size={15} aria-hidden /> Accra, Ghana</div>
           <h1>Seth Addo<span className="ink">.</span></h1>
           <p className="role">Software engineer &amp; co-founder</p>
-          <p className="bio">I build AI tools for schools at MySapienta and for research teams at Antipodean Labs / MCB.</p>
+          <p className="bio">I co-founded MySapienta, a school management platform for Ghana, and build AI research tools at Antipodean Labs / MCB.</p>
           <div className="links">
             <a className="pill" href="#work">View work <ArrowDown /></a>
             <a href={siteConfig.links.github}>GitHub <ArrowUpRight /></a>
@@ -31,6 +32,7 @@ export default function Home() {
           <h2>Selected work</h2>
           <Link className="more" href="/projects">All projects <ArrowRight /></Link>
         </div>
+        <Platform compact />
         <Studies />
       </section>
       <section className="block-section">

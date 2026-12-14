@@ -3,7 +3,7 @@ import { pageMetadata } from "@/config/site";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
-export const metadata = pageMetadata("/experience", "Experience", "My work at MySapienta, Antipodean Labs / MCB and earlier teams, plus my computer science degree, skills, awards and certifications.");
+export const metadata = pageMetadata("/experience", "Experience", "My work co-founding MySapienta, Antipodean Labs / MCB and earlier teams, plus my computer science degree, skills, awards and certifications.");
 
 export default function ExperiencePage() {
   return (

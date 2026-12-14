@@ -18,27 +18,20 @@ export function Portrait() {
   );
 }
 
-function Otti() {
+function Platform() {
+  const nodes = [[70, 40, "Fees"], [180, 28, "Results"], [290, 40, "Parents"], [70, 190, "Otti AI"], [180, 202, "Admin"], [290, 190, "LMS"]] as const;
   return (
     <>
-      <g transform="rotate(-12 115 114)" fill="#244fe3">
-        <rect x="54" y="34" width="111" height="164" rx="17" />
-        <path d="M95 44h29M99 188h21M68 76V59h16m51 0h16v17M68 126v17h16m51 0h16v-17" />
-        <circle cx="109" cy="165" r="12" />
-        <circle cx="109" cy="165" r="8" fill="white" />
-        <text x="109" y="107" fontSize="17">2x + 1 = 7</text>
-      </g>
-      <path d="M168 74Q191 31 237 67m-16-1 17 2-5-14" strokeDasharray="5 4" />
-      <g transform="rotate(7 250 134)" stroke="#173cb6">
-        <rect x="190" y="86" width="132" height="106" rx="8" fill="#163bbb" />
-        <rect x="185" y="81" width="132" height="106" rx="8" fill="#fffef6" />
-        <path d="M186 109h130M186 134h130M186 160h130" opacity=".15" />
-        <text x="251" y="102" fontSize="15" fill="#173cb6">2x = 7 − 1</text>
-        <text x="251" y="127" fontSize="15" fill="#173cb6">2x = 6</text>
-        <text x="251" y="154" fontSize="16" fill="#173cb6">x = 3</text>
-        <path d="M223 166q32-6 54-4m5-9 5 5 12-16" />
-      </g>
-      <path d="M298 32q0 18-16 19 16 1 16 18 2-17 17-18-16-1-17-19Zm-25 12V30m-7 7h14" />
+      <rect x="148" y="70" width="64" height="94" rx="12" fill="#fffef6" stroke="#173cb6" />
+      <path d="M170 78h20M172 154h16" stroke="#173cb6" />
+      <text x="180" y="122" fontSize="11" textAnchor="middle" fill="#173cb6">SMS · USSD</text>
+      {nodes.map(([x, y, label]) => (
+        <g key={label}>
+          <path d={`M${x} ${y}L180 117`} strokeDasharray="4 4" opacity=".7" />
+          <rect x={x - 31} y={y - 13} width="62" height="26" rx="13" fill="#fffef6" stroke="#173cb6" />
+          <text x={x} y={y + 4} fontSize="11" textAnchor="middle" fill="#173cb6" stroke="none">{label}</text>
+        </g>
+      ))}
     </>
   );
 }
@@ -85,7 +78,7 @@ export function Illustration({ id }: { id: string }) {
   return (
     <div className={`drawing ${id}`} aria-hidden>
       <svg viewBox="0 0 360 230" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none">
-        {id === "otti" ? <Otti /> : id === "research" ? <Research /> : <Bus />}
+        {id === "mysapienta" ? <Platform /> : id === "research" ? <Research /> : <Bus />}
       </svg>
     </div>
   );

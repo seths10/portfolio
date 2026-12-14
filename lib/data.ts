@@ -3,12 +3,12 @@ import type { Project, Experience } from "@/types";
 
 export const studies = [
   {
-    id: "otti",
-    title: "Otti",
-    context: "MySapienta · Education",
-    summary: "A student photographs a maths question. Otti walks them through the solution, one step at a time.",
-    detail: "I co-founded MySapienta for schools in Ghana. I built photo processing on the server, maths rendering with KaTeX and checks on answers as they stream. Each school has its own usage budget. I also built tools for staff, career guidance and integrations with Google Classroom, Moodle and Canvas.",
-    href: "https://mysapienta.com/",
+    id: "mysapienta",
+    title: "MySapienta",
+    context: "Co-founder & Engineer · Education",
+    summary: "A cloud school management platform for Ghanaian schools. Fees, results and parent updates run in one system that works on any phone.",
+    detail: "I co-founded MySapienta. I built Otti study help, the admin assistant, adaptive career guidance and the Google Classroom, Moodle and Canvas integrations.",
+    href: "https://mysapienta.com",
     action: "Visit MySapienta",
   },
   {
@@ -64,7 +64,7 @@ export const experiences: Experience[] = [
     present: true,
     joinDate: "Jun 2026",
     location: "Ghana",
-    achievements: ["I build Otti, a study and administration assistant for Ghanaian schools, alongside the school management platform."],
+    achievements: ["I co-founded a cloud school management platform used by 100+ schools in Ghana. I built Otti study help, the admin assistant, career guidance and the Google Classroom, Moodle and Canvas integrations."],
   },
   {
     id: 7,
@@ -135,3 +135,18 @@ export const certifications = [
   ["Crash Course on Python", "Google", "Oct 2020", "7EPEURJQV3ZU"],
   ["AI For Everyone", "DeepLearning.AI", "Jun 2020", "WC85W27MD2DR"],
 ];
+
+export const platform = {
+  lead: "MySapienta is a cloud school management platform for schools in Ghana. It runs fees, student records, results and parent communication in one system that works on any phone, including phones that can't go online, through USSD and SMS.",
+  figures: [["100+", "schools onboarded"], ["25,000+", "students managed"]],
+  groups: [
+    ["Fees and finance", "MoMo, USSD and card payments through Paystack, fee reminders, payroll, budgets, a school shop and event tickets."],
+    ["Academics", "Report cards, results and rankings, auto-marked quizzes, timetable generation, attendance and a school calendar."],
+    ["Parents and communication", "A parent app, SMS, email and WhatsApp updates, staff chat and a digital noticeboard."],
+    ["AI (Otti)", "An assistant for staff and students on web and WhatsApp, with step-by-step study help and career guidance."],
+    ["Student life and admin", "Student records, health and behaviour reports, exeats, library, inventory, e-voting and an alumni network."],
+    ["Integrations", "Google Classroom, Moodle and Canvas."],
+  ],
+  role: "I co-founded MySapienta and work as an engineer. I built Otti study help, the admin assistant, adaptive career guidance and the Google Classroom, Moodle and Canvas integrations.",
+  href: "https://mysapienta.com",
+} as const;

@@ -58,8 +58,8 @@
 .study .more { margin-top: auto; }
 .drawing { border-radius: 14px; overflow: hidden; width: 100%; margin-bottom: 22px; background-image: linear-gradient(var(--grid) 1px,transparent 1px), linear-gradient(90deg,var(--grid) 1px,transparent 1px); background-size: 21px 21px; }
 .drawing text { font-family: var(--font-geist-mono), monospace; text-anchor: middle; stroke: none; }
-.otti { color: #fff; background-color: #244fe3; --grid: #ffffff18; }
-.otti text:not([fill]) { fill: white; }
+.mysapienta { color: #fff; background-color: #244fe3; --grid: #ffffff18; }
+.mysapienta text:not([fill]) { fill: white; }
 .research { color: #113e34; background-color: #c9e6d9; --grid: #11493910; }
 .bus { color: #302d27; background-color: #ffe4ac; --grid: #583a1310; }
 @media (max-width: 960px) {
@@ -84,3 +84,12 @@
   .hero .links a { font-size: 12px; }
   .hero .links svg { width: 14px; }
 }
+
+.platform { display: grid; gap: 24px; margin-bottom: 40px; padding-bottom: 36px; border-bottom: 1px solid var(--rule); }
+.platform .lead { max-width: 680px; font-size: 19px; line-height: 1.55; color: var(--text); }
+.platform .figures { display: flex; gap: 36px; }
+.platform .figures strong { display: block; font-size: 34px; letter-spacing: -.04em; line-height: 1.1; }
+.platform .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px 28px; }
+.platform .groups h3 { font-size: 16px; margin-bottom: 4px; }
+.platform .groups p { font-size: 15px; line-height: 1.5; }
+.platform .role { max-width: 680px; }
