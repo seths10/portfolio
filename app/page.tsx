@@ -5,6 +5,7 @@ import { Portrait } from "@/components/illustrations";
 import { Studies } from "@/components/studies";
 import { pageMetadata, siteConfig } from "@/config/site";
 import { experiences } from "@/lib/data";
+import { merged, inReview } from "@/lib/contributions";
 
 export const metadata = pageMetadata("/", "Seth Addo | Software engineer & co-founder", siteConfig.description);
 
@@ -34,6 +35,13 @@ export default function Home() {
       </section>
       <section className="block-section">
         <div className="bar">
+          <h2>Open source</h2>
+          <Link className="more" href="/open-source">All contributions <ArrowRight /></Link>
+        </div>
+        <p>{merged.length} merged pull requests and {inReview.length} in review, including work on WordPress, Pylint and Yarn.</p>
+      </section>
+      <section className="block-section">
+        <div className="bar">
           <h2>Currently</h2>
           <Link className="more" href="/experience">Full experience <ArrowRight /></Link>
         </div>
@@ -43,6 +51,13 @@ export default function Home() {
             <div><h3>{job.companyOrOrganization}</h3><p>{job.position}</p></div>
           </div>
         ))}
+      </section>
+      <section className="block-section">
+        <div className="bar">
+          <h2>Academics</h2>
+          <Link className="more" href="/academics">Research &amp; awards <ArrowRight /></Link>
+        </div>
+        <p>I studied computer science at the University of Cape Coast, where my team built a live campus bus tracker.</p>
       </section>
       <section className="block-section">
         <div className="bar">

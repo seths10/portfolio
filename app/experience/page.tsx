@@ -1,6 +1,6 @@
-import { certifications, experiences, skills } from "@/lib/data";
+import { experiences, skills } from "@/lib/data";
 import { pageMetadata } from "@/config/site";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 export const metadata = pageMetadata("/experience", "Experience", "My work at MySapienta, Antipodean Labs / MCB and earlier teams, plus my computer science degree, skills, awards and certifications.");
@@ -45,32 +45,9 @@ export default function ExperiencePage() {
             <h3>University of Cape Coast</h3>
             <p>B.Sc. Computer Science · Cape Coast, Ghana</p>
             <p>Final-year team project: <Link href="/projects#bus">Campus bus tracker</Link></p>
-            <details className="mt-2">
-              <summary>Coursework</summary>
-              <p>Algorithms, data structures, software engineering, computer architecture, embedded systems, computer networks, cybersecurity, research methods, discrete mathematics, numerical analysis and advanced calculus.</p>
-            </details>
+            <Link className="more" href="/academics">Academics, awards &amp; certificates <ArrowRight /></Link>
           </div>
         </div>
-      </section>
-      <section className="block-section">
-        <h2 className="mb-4">Awards</h2>
-        <div className="list-row">
-          <span className="kicker">Sep 2023</span>
-          <div><strong>Most Outstanding Club Lead &amp; Best Developer</strong><p>CITSA, University of Cape Coast</p></div>
-        </div>
-        <div className="list-row">
-          <span className="kicker">Mar 2022</span>
-          <div><strong>Top Contributor · Google Crowdsource #Vocalize</strong><p>I reached level 13 with 3,381 contributions labeling and validating training data. I also donated recordings for speech recognition.</p></div>
-        </div>
-      </section>
-      <section className="block-section">
-        <h2 className="mb-4">Certifications</h2>
-        {certifications.map(([name, provider, date, code]) => (
-          <a key={code} href={`https://coursera.org/verify/${code}`} className="list-row">
-            <span className="kicker">{date}</span>
-            <div><strong>{name} <ArrowUpRight size={17} className="inline" /></strong><p>{provider} · Coursera</p></div>
-          </a>
-        ))}
       </section>
     </>
   );

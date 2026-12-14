@@ -151,3 +151,22 @@ summary { cursor: pointer; padding: 10px 0; }
   nav a { font-size: 12px; }
   .sheet { width: calc(100% - 32px); }
 }
+.archive { --archive-accent: var(--ink); --archive-line: var(--rule); }
+.archive .degree {
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 10%, transparent) 1px, transparent 1.3px) 0 0 / 18px 18px, var(--wash);
+}
+.archive .degree .archive-link svg { margin: 0; }
+.archive .interests article { border-top: 2px solid var(--ink); padding-top: 18px; }
+.archive .archive-head + #merged { border-top: 1px solid var(--rule); padding-top: 32px; }
+.archive #review .state, .archive #review .state svg { color: var(--secondary-text); }
+.masthead nav { gap: clamp(18px, 2.2vw, 32px); }
+@media (max-width: 1040px) {
+  .masthead { flex-wrap: wrap; gap: 4px; padding: 12px 0 6px; }
+  .masthead nav { order: 3; width: 100%; margin: 0; justify-content: space-between; gap: 4px; }
+}
+@media (max-width: 600px) {
+  .masthead nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+  .masthead nav [aria-current] { background: var(--wash); border-radius: 8px; }
+}
