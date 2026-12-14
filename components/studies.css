@@ -30,7 +30,7 @@
   inset: 7% 18% 5% 18%;
   background: #fffefa;
   transform: rotate(6deg);
-  padding: 3%;
+  padding: 1.8%;
   box-shadow: 1px 2px 4px #16140c26, 0 15px 30px #16140c1c;
 }
 .print::after {

@@ -11,8 +11,8 @@
 }
 .bento.preview { grid-template-areas: "p0 p0 p5 p6" "p0 p0 p5 p6"; }
 .tile {
-  --frame: 10px;
-  --radius: 22px;
+  --frame: 5px;
+  --radius: 18px;
   --lift: 0 0 0 .5px #16140c14, 0 1px 3px #16140c1f, 0 12px 28px -10px #16140c40;
   position: relative;
   border-radius: var(--radius);
@@ -33,7 +33,7 @@
 @media (max-width: 760px) {
   .bento { --cols: 2; --gap: 14px; grid-template-areas: "p0 p0" "p0 p0" "p1 p2" "p1 p3" "p4 p4" "p5 p6" "p5 p6" "p7 p8" "p9 p9" "p10 p10" "p10 p10" "p11 p12"; }
   .bento.preview { grid-template-areas: "p0 p0" "p0 p0" "p5 p6" "p5 p6"; }
-  .tile { --frame: 7px; --radius: 15px; rotate: calc(var(--tilt, 0) * .6deg); }
+  .tile { --frame: 4px; --radius: 13px; rotate: calc(var(--tilt, 0) * .6deg); }
   .tile-caption { padding: 36px 10px 10px; font-size: 13px; }
 }
 

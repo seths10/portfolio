@@ -6,8 +6,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { pages } from "@/config/site";
 
-const strokes = ["M2 4.4Q48 6.6 98 2.6", "M2 5.2C30 3.4 64 5.4 98 3.2", "M2 3.8Q56 5.8 98 3.6"];
-
 function Links({ path, onPick }: { path: string; onPick?: () => void }) {
   const [picked, setPicked] = useState<string>();
   useEffect(() => setPicked(undefined), [path]);
@@ -28,14 +26,7 @@ function Links({ path, onPick }: { path: string; onPick?: () => void }) {
             aria-current={href === path ? "page" : undefined}
             onClick={(e) => pick(e, href)}
           >
-            <span>
-              {label}
-              <span className="nav-line" aria-hidden>
-                <svg viewBox="0 0 100 8" preserveAspectRatio="none">
-                  <path d={strokes[n % strokes.length]} />
-                </svg>
-              </span>
-            </span>
+            <span>{label}</span>
           </Link>
         </li>
       ))}
