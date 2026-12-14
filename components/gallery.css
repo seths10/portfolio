@@ -23,9 +23,7 @@
   transition: rotate .5s cubic-bezier(.2,.8,.2,1), translate .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s;
 }
 .tile-photo { position: absolute; inset: var(--frame); overflow: hidden; isolation: isolate; border-radius: calc(var(--radius) - var(--frame)); background: var(--wash); }
-.tile-fig { position: absolute; left: 10px; bottom: 10px; width: 30px; height: 30px; display: grid; place-items: center; border: 2px solid #fffefa; border-radius: 50%; background: #204dde; color: #fff; box-shadow: 0 2px 6px #0000004d; font: 600 11px/1 var(--font-geist-mono), monospace; }
 .tile-caption { position: absolute; inset: auto 0 0; padding: 44px 14px 15px; background: linear-gradient(transparent, #000000b8); color: #fff; font-size: 14px; line-height: 1.35; text-align: left; opacity: 0; translate: 0 8px; transition: opacity .3s, translate .3s; }
-.bento:not(.preview) .tile-caption { padding-left: 50px; }
 .tile:focus-visible { rotate: 0deg; translate: 0 -4px; }
 .tile:focus-visible .tile-caption { opacity: 1; translate: 0; }
 @media (hover: hover) and (pointer: fine) {
@@ -36,8 +34,7 @@
   .bento { --cols: 2; --gap: 14px; grid-template-areas: "p0 p0" "p0 p0" "p1 p2" "p1 p3" "p4 p4" "p5 p6" "p5 p6" "p7 p8" "p9 p9" "p10 p10" "p10 p10" "p11 p12"; }
   .bento.preview { grid-template-areas: "p0 p0" "p0 p0" "p5 p6" "p5 p6"; }
   .tile { --frame: 7px; --radius: 15px; rotate: calc(var(--tilt, 0) * .6deg); }
-  .tile-fig { left: 7px; bottom: 7px; width: 24px; height: 24px; border-width: 1.5px; font-size: 10px; }
-  .bento:not(.preview) .tile-caption { padding: 36px 10px 10px 38px; font-size: 13px; }
+  .tile-caption { padding: 36px 10px 10px; font-size: 13px; }
 }
 
 .viewer { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: #0e0f11; color: #f4f3ec; }

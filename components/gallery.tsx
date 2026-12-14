@@ -77,7 +77,6 @@ export function Gallery({ preview = false }: { preview?: boolean }) {
                   style={{ objectFit: "cover", objectPosition: position }}
                 />
                 <span className="tile-caption" aria-hidden>{alt}</span>
-                {!preview && <span className="tile-fig" aria-hidden>{pad(i + 1)}</span>}
               </span>
             </button>
           );
