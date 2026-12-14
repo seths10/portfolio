@@ -1,18 +1,50 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { pages } from "@/config/site";
 
+type Aim = { n: number; w: number; live: boolean; glide: boolean };
+
 function Links({ path, onPick }: { path: string; onPick?: () => void }) {
-  const active = pages.findIndex(({ href }) => href === path);
+  const [picked, setPicked] = useState<string>();
+  const [aim, setAim] = useState<Aim>();
+  useEffect(() => setPicked(undefined), [path]);
+
+  const active = pages.findIndex(({ href }) => href === (picked ?? path));
+  const point = (n: number, link: HTMLElement) => {
+    const w = (link.firstElementChild as HTMLElement).offsetWidth;
+    setAim((a) => ({ n, w, live: true, glide: !!a?.live }));
+  };
+  const rest = () => setAim((a) => a && { ...a, live: false });
+  const pick = (e: MouseEvent, href: string) => {
+    if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) setPicked(href);
+    onPick?.();
+  };
+
   return (
-    <ul className="nav-list" data-active={active >= 0} style={{ "--i": Math.max(active, 0) } as CSSProperties}>
+    <ul
+      className="nav-list"
+      data-active={active >= 0}
+      data-aim={aim?.live ? (aim.glide ? "glide" : "jump") : undefined}
+      style={{ "--i": Math.max(active, 0), "--h": aim?.n ?? 0, "--w": `${aim?.w ?? 0}px` } as CSSProperties}
+      onPointerLeave={rest}
+      onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node | null) && rest()}
+    >
       {pages.map(({ href, label }, n) => (
         <li key={href} style={{ "--n": n } as CSSProperties}>
-          <Link href={href} aria-current={n === active ? "page" : undefined} onClick={onPick}>{label}</Link>
+          <Link
+            href={href}
+            className={n === active ? "on" : undefined}
+            aria-current={href === path ? "page" : undefined}
+            onPointerEnter={(e) => point(n, e.currentTarget)}
+            onFocus={(e) => point(n, e.currentTarget)}
+            onClick={(e) => pick(e, href)}
+          >
+            <span>{label}</span>
+          </Link>
         </li>
       ))}
     </ul>
@@ -25,18 +57,26 @@ export function Masthead() {
   const opener = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
 
+  const close = () => {
+    const dialog = menu.current;
+    if (!dialog?.open || dialog.dataset.closing !== undefined) return;
+    dialog.dataset.closing = "";
+    const done = () => {
+      delete dialog.dataset.closing;
+      dialog.close();
+    };
+    Promise.all(dialog.getAnimations().map((a) => a.finished)).then(done, done);
+  };
+
   useEffect(() => {
     const wide = matchMedia("(min-width: 1180px)");
-    const close = () => wide.matches && menu.current?.close();
-    wide.addEventListener("change", close);
-    return () => wide.removeEventListener("change", close);
+    const shut = () => wide.matches && menu.current?.close();
+    wide.addEventListener("change", shut);
+    return () => wide.removeEventListener("change", shut);
   }, []);
 
   return (
     <header className="rail">
-      <Link href="/" className="brand" aria-label="Seth Addo, home">
-        Seth Addo
-      </Link>
       <nav aria-label="Main" className="rail-nav">
         <Links path={path} />
       </nav>
@@ -59,6 +99,10 @@ export function Masthead() {
         id="site-menu"
         className="menu"
         aria-label="Site menu"
+        onCancel={(e) => {
+          e.preventDefault();
+          close();
+        }}
         onClose={() => {
           setOpen(false);
           opener.current?.focus();
@@ -66,9 +110,9 @@ export function Masthead() {
       >
         <p className="kicker">Contents</p>
         <nav aria-label="Main">
-          <Links path={path} onPick={() => menu.current?.close()} />
+          <Links path={path} onPick={close} />
         </nav>
-        <button type="button" className="menu-toggle" onClick={() => menu.current?.close()}>
+        <button type="button" className="menu-toggle" onClick={close}>
           <X size={18} aria-hidden /> Close
         </button>
       </dialog>

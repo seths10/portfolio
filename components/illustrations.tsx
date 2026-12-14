@@ -1,11 +1,12 @@
 import Image from "next/image";
+import me from "@/public/images/me.jpg";
 
 export function Portrait() {
   return (
     <div className="portrait">
       <div className="print">
         <div className="crop">
-          <Image src="/images/me.jpg" alt="Seth Addo taking a mirror selfie" fill sizes="(max-width: 760px) 160px, 360px" priority />
+          <Image src={me} alt="Seth Addo smiling, in a grey suit and white shirt" fill sizes="(max-width: 760px) 160px, 360px" placeholder="blur" priority />
         </div>
         <svg viewBox="0 0 110 40" aria-hidden className="signature">
           <path d="M32 10C46-4 5 8 6 15c1 5 34-3 29 7C30 32-8 36 7 24M31 26c20-9 10-12 6-5-5 12 8 5 20-8L64 3C55 14 41 38 63 20L80 2 62 29c23-23 6 3 28-8M43 15l36-6M20 37q48-10 79-8" />
