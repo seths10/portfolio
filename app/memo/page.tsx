@@ -1,79 +1,48 @@
-"use client";
+import { ArrowUpRight } from "lucide-react";
+import { Gallery } from "@/components/gallery";
+import { pageMetadata, siteConfig } from "@/config/site";
 
-import { motion } from "framer-motion";
-import { ArrowLeft } from "lucide-react";
-import BottomNav from "@/components/ui/bottom-nav";
-import Link from "next/link";
-import Image from "next/image";
+export const metadata = pageMetadata("/memo", "Community & writing", "Developer workshops, technical articles and a photo journal from my work with student communities in Ghana.");
 
-const images = [
-  "/images/memo/1.jpg",
-  "/images/memo/2.jpg",
-  "/images/memo/3.jpg",
-  "/images/memo/4.jpg",
-  "/images/memo/5.jpg",
-  "/images/memo/6.jpg",
-  "/images/memo/7.jpeg",
-  "/images/memo/8.jpg",
-  "/images/memo/9.jpg",
-  "/images/memo/10.jpg",
-  "/images/memo/11.jpg",
-  "/images/memo/12.jpg",
-  "/images/memo/13.jpeg",
+const articles = [
+  ["Aug 2024", "From Zero to Chrome Hero: How to Build and Launch Your Own Browser Extension", "from-zero-to-chrome-hero-how-to-build-and-launch-your-own-browser-extension-5ba8"],
+  ["Jun 2024", "What is this weird CSS Syntax?", "what-is-this-weird-css-syntax-44ki"],
+  ["Dec 2022", "Spin up a full text editor in your browser with GitHub Codespaces", "spin-up-a-full-text-editor-in-your-browser-with-github-codespaces-17am"],
 ];
 
 export default function MemoPage() {
   return (
-    <div className="min-h-screen bg-gray-100 dark:bg-zinc-900 p-4 sm:p-8">
-      <div className="max-w-7xl mx-auto">
-        <Link
-          href="/"
-          className="flex items-center text-zinc-600 dark:text-zinc-400 mb-8"
-        >
-          <ArrowLeft className="mr-2 h-4.5 w-5" /> Back to Home
-        </Link>
-        <h1 className="text-xl sm:text-2xl lg:text-3xl font-semibold mb-8 text-center">
-          Some tech community-building moments I&apos;ve been a part of
-        </h1>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 auto-rows-[180px] gap-4 w-full">
-          {images.map((src, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 50 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className={`relative overflow-hidden rounded-xl shadow-md ${
-                index === 0
-                  ? "col-span-2 row-span-2"
-                  : index === 1
-                  ? "col-span-2"
-                  : index === 2
-                  ? "row-span-2"
-                  : index === 3
-                  ? "col-span-2 row-span-2"
-                  : index === 6
-                  ? ""
-                  : index === 8
-                  ? "row-span-2"
-                  : index === 10
-                  ? "col-span-2 row-span-2"
-                  : ""
-              }`}
-            >
-              <Image
-                src={src}
-                alt={`Moment ${index + 1}`}
-                layout="fill"
-                objectFit="cover"
-                className="transition-transform duration-300 hover:scale-110"
-              />
-            </motion.div>
-          ))}
+    <>
+      <header className="intro">
+        <div className="kicker">03 / Community</div>
+        <h1>Learning together<span className="ink">.</span></h1>
+        <p>As a Google Developer Student Club lead, I helped 100+ students get hands-on with web, mobile and cloud development.</p>
+      </header>
+      <Gallery />
+      <section className="block-section">
+        <h2 className="mb-4">On campus</h2>
+        <div className="list-row">
+          <span className="kicker">Jul 2022 – 2024</span>
+          <div><h3>Microsoft Learn Gold Student Ambassador</h3><p>I hosted technical events with other ambassadors. Several attendees went on to join the programme.</p></div>
         </div>
-      </div>
-
-      <BottomNav />
-    </div>
+        <div className="list-row">
+          <span className="kicker">Aug 2021 – Jul 2022</span>
+          <div><h3>Google Developer Student Club Lead</h3><p>I organised 10+ workshops on UX, web development and cybersecurity, and led a hackathon where teams built apps for student life.</p></div>
+        </div>
+      </section>
+      <section className="block-section">
+        <div className="bar">
+          <h2>Writing</h2>
+          <a href={siteConfig.links.blog} className="more">All posts on DEV <ArrowUpRight /></a>
+        </div>
+        <p className="mb-4 max-w-2xl">Since May 2021, my 10+ technical articles have attracted 7,000+ views and 200+ followers. I’ve been a featured writer on daily.dev and had my work featured in a developer newsletter.</p>
+        {articles.map(([date, title, slug]) => (
+          <a key={slug} className="list-row" href={`${siteConfig.links.blog}/${slug}`}>
+            <span className="kicker">{date}</span>
+            <strong>{title} <ArrowUpRight className="inline" size={18} /></strong>
+          </a>
+        ))}
+      </section>
+    </>
   );
 }
