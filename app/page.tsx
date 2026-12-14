@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
+import { Gallery } from "@/components/gallery";
 import { Portrait } from "@/components/illustrations";
 import { Platform } from "@/components/platform";
 import { Studies } from "@/components/studies";
@@ -68,11 +68,7 @@ export default async function Home() {
           <Link className="more" href="/memo">Community &amp; writing <ArrowRight /></Link>
         </div>
         <p className="mb-6 max-w-2xl text-lg">At the University of Cape Coast, I led hands-on workshops for over 100 students. I also write about building things for the web.</p>
-        <div className="grid grid-cols-3 gap-2 sm:gap-5">
-          {[[1, "Workshop group in a lecture hall"], [11, "Students working together on laptops"], [5, "A technical session in a classroom"]].map(([id, alt]) => (
-            <Image key={id} className="aspect-[4/3] w-full rounded-lg object-cover" src={`/images/memo/${id}.jpg`} alt={String(alt)} width={420} height={315} sizes="(max-width: 760px) 31vw, 350px" />
-          ))}
-        </div>
+        <Gallery preview />
       </section>
     </>
   );

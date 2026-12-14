@@ -18,7 +18,13 @@ export default function MemoPage() {
         <h1>Learning together<span className="ink">.</span></h1>
         <p>As a Google Developer Student Club lead, I helped 100+ students get hands-on with web, mobile and cloud development.</p>
       </header>
-      <Gallery />
+      <section aria-labelledby="journal">
+        <div className="bar">
+          <h2 id="journal" className="kicker">Photo journal</h2>
+          <span className="kicker gallery-count">13 photos</span>
+        </div>
+        <Gallery />
+      </section>
       <section className="block-section">
         <h2 className="mb-4">On campus</h2>
         <div className="list-row">

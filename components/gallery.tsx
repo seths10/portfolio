@@ -1,74 +1,143 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Image from "next/image";
+import { flushSync } from "react-dom";
+import Image, { type StaticImageData } from "next/image";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
+import one from "@/public/images/memo/1.jpg";
+import two from "@/public/images/memo/2.jpg";
+import three from "@/public/images/memo/3.jpg";
+import four from "@/public/images/memo/4.jpg";
+import five from "@/public/images/memo/5.jpg";
+import six from "@/public/images/memo/6.jpg";
+import seven from "@/public/images/memo/7.jpeg";
+import eight from "@/public/images/memo/8.jpg";
+import nine from "@/public/images/memo/9.jpg";
+import ten from "@/public/images/memo/10.jpg";
+import eleven from "@/public/images/memo/11.jpg";
+import twelve from "@/public/images/memo/12.jpg";
+import thirteen from "@/public/images/memo/13.jpeg";
+import "./gallery.css";
 
-const photos = [
-  ["1.jpg", "Workshop group gathered in a lecture hall"],
-  ["2.jpg", "Attendees following along on laptops near the front of the hall"],
-  ["3.jpg", "Students at their desks during a practical session"],
-  ["4.jpg", "Group portrait behind the projector and presenter’s laptop"],
-  ["5.jpg", "Presenter explaining a slide in a classroom"],
-  ["6.jpg", "A projected coding demo seen from the back row"],
-  ["7.jpeg", "Wide view of the class facing the projector"],
-  ["8.jpg", "Three participants sharing a desk by the windows"],
-  ["9.jpg", "A participant editing a portrait on a laptop"],
-  ["10.jpg", "Two smiling attendees beside an open laptop"],
-  ["11.jpg", "Students helping one another at a row of laptops"],
-  ["12.jpg", "Group standing by a projected presentation and a whiteboard"],
-  ["13.jpeg", "A group photo beneath the projection screen"],
-].map(([file, alt]) => ({ src: `/images/memo/${file}`, alt }));
+type Photo = { image: StaticImageData; alt: string; wide?: boolean; position?: string };
 
-export function Gallery() {
-  const modal = useRef<HTMLDialogElement>(null);
+const photos: Photo[] = [
+  { image: one, alt: "Workshop group gathered in a lecture hall", wide: true },
+  { image: eight, alt: "Three participants sharing a desk by the windows", position: "30% 50%" },
+  { image: two, alt: "Attendees following along on laptops near the front of the hall" },
+  { image: three, alt: "Students at their desks during a practical session" },
+  { image: thirteen, alt: "A group photo beneath the projection screen", wide: true, position: "50% 60%" },
+  { image: ten, alt: "Two smiling attendees beside an open laptop" },
+  { image: eleven, alt: "Students helping one another at a row of laptops", position: "70% 50%" },
+  { image: nine, alt: "A participant editing a portrait on a laptop" },
+  { image: four, alt: "Group portrait behind the projector and presenter’s laptop" },
+  { image: seven, alt: "Wide view of the class facing the projector", wide: true, position: "50% 40%" },
+  { image: twelve, alt: "Group standing by a projected presentation and a whiteboard", wide: true },
+  { image: five, alt: "Presenter explaining a slide in a classroom" },
+  { image: six, alt: "A projected coding demo seen from the back row" },
+];
+
+const teaser = [0, 5, 6];
+const all = photos.map((_, i) => i);
+const pad = (n: number) => String(n).padStart(2, "0");
+
+export function Gallery({ preview = false }: { preview?: boolean }) {
+  const viewer = useRef<HTMLDialogElement>(null);
+  const opener = useRef<HTMLButtonElement | null>(null);
+  const swipe = useRef<{ x: number; y: number } | null>(null);
   const [index, setIndex] = useState<number | null>(null);
-  function step(direction: number) {
-    setIndex(current => ((current ?? 0) + direction + photos.length) % photos.length);
-  }
+  const step = (by: number) => setIndex(i => ((i ?? 0) + by + photos.length) % photos.length);
+  const photo = index === null ? null : photos[index];
+
   return (
-    <>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5">
-        {photos.map(({ src, alt }, i) => (
-          <button
-            className="relative aspect-[4/3] overflow-hidden rounded-lg bg-[var(--wash)]"
-            key={src}
-            aria-label={`Open photo ${i + 1}: ${alt}`}
-            aria-haspopup="dialog"
-            onClick={() => {
-              setIndex(i);
-              modal.current?.showModal();
-            }}
-          >
-            <Image src={src} alt={alt} fill sizes="(max-width: 639px) 46vw, (max-width: 1240px) 29vw, 355px" className="object-cover" />
-          </button>
-        ))}
+    <div className="gallery">
+      <div className={preview ? "bento preview" : "bento"}>
+        {(preview ? teaser : all).map(i => {
+          const { image, alt, wide, position } = photos[i];
+          return (
+            <button
+              key={i}
+              type="button"
+              className="tile"
+              style={{ gridArea: `p${i}` }}
+              aria-haspopup="dialog"
+              onClick={event => {
+                opener.current = event.currentTarget;
+                flushSync(() => setIndex(i));
+                viewer.current?.showModal();
+              }}
+            >
+              <Image
+                src={image}
+                alt={alt}
+                fill
+                placeholder="blur"
+                sizes={wide ? "(max-width: 760px) 92vw, (max-width: 1179px) 45vw, 560px" : "(max-width: 760px) 46vw, (max-width: 1179px) 23vw, 280px"}
+                style={{ objectFit: "cover", objectPosition: position }}
+              />
+              {!preview && <span className="tile-fig" aria-hidden>{pad(i + 1)}</span>}
+              <span className="tile-caption" aria-hidden>{alt}</span>
+            </button>
+          );
+        })}
       </div>
       <dialog
-        ref={modal}
-        className="m-auto w-[94vw] max-w-4xl rounded-xl bg-[var(--surface)] p-4 text-[var(--text)] backdrop:bg-black/80"
+        ref={viewer}
+        className="viewer"
         aria-label="Community photos"
-        onClose={() => setIndex(null)}
+        onClose={() => {
+          setIndex(null);
+          opener.current?.focus();
+        }}
         onKeyDown={event => {
           if (event.key === "ArrowLeft") step(-1);
           if (event.key === "ArrowRight") step(1);
         }}
       >
-        <div className="mb-3 flex items-center gap-3">
-          <button className="round" aria-label="Previous photo" onClick={() => step(-1)}><ArrowLeft size={20} /></button>
-          <button className="round" aria-label="Next photo" onClick={() => step(1)}><ArrowRight size={20} /></button>
-          <span className="kicker">{(index ?? 0) + 1} / {photos.length}</span>
-          <button className="round ml-auto" aria-label="Close gallery" onClick={() => modal.current?.close()}><X size={20} /></button>
-        </div>
-        {index !== null && (
-          <figure>
-            <div className="relative h-[min(60dvh,620px)]">
-              <Image key={index} {...photos[index]} alt={photos[index].alt} fill sizes="(max-width: 960px) 94vw, 900px" className="object-contain" />
+        {photo && index !== null && (
+          <>
+            <div className="viewer-bar">
+              <span className="viewer-count">Fig. {pad(index + 1)} <span>/ {pad(photos.length)}</span></span>
+              <button type="button" className="viewer-button" aria-label="Close photo viewer" onClick={() => viewer.current?.close()}>
+                <X size={20} aria-hidden />
+              </button>
             </div>
-            <figcaption className="mt-3 text-center text-sm" aria-live="polite">{photos[index].alt}</figcaption>
-          </figure>
+            <figure className="viewer-figure">
+              <div
+                className="viewer-frame"
+                onPointerDown={event => {
+                  swipe.current = { x: event.clientX, y: event.clientY };
+                }}
+                onPointerUp={event => {
+                  const start = swipe.current;
+                  swipe.current = null;
+                  if (!start) return;
+                  const dx = event.clientX - start.x;
+                  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(event.clientY - start.y)) step(dx < 0 ? 1 : -1);
+                }}
+              >
+                <Image
+                  key={index}
+                  src={photo.image}
+                  alt={photo.alt}
+                  fill
+                  placeholder="blur"
+                  draggable={false}
+                  sizes="(max-width: 760px) 100vw, 86vw"
+                  style={{ objectFit: "contain" }}
+                />
+              </div>
+              <figcaption aria-live="polite">{photo.alt}</figcaption>
+            </figure>
+            <button type="button" className="viewer-button prev" aria-label="Previous photo" onClick={() => step(-1)}>
+              <ArrowLeft size={20} aria-hidden />
+            </button>
+            <button type="button" className="viewer-button next" aria-label="Next photo" onClick={() => step(1)}>
+              <ArrowRight size={20} aria-hidden />
+            </button>
+          </>
         )}
       </dialog>
-    </>
+    </div>
   );
 }
