@@ -87,7 +87,7 @@ export const experiences: Experience[] = [
     joinDate: "Nov 2023",
     exitDate: "Sep 2024",
     achievements: ["Another engineer and I built a shared design system of reusable interface components."],
-    location: "Accra, Ghana",
+    location: "Ghana",
   },
   {
     id: 2,

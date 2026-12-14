@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Portrait } from "@/components/illustrations";
 import { Platform } from "@/components/platform";
 import { Studies } from "@/components/studies";
@@ -17,7 +17,6 @@ export default async function Home() {
     <>
       <section className="hero">
         <div>
-          <div className="kicker"><MapPin size={15} aria-hidden /> Accra, Ghana</div>
           <h1>Seth Addo<span className="ink">.</span></h1>
           <p className="role">Software engineer &amp; co-founder</p>
           <p className="bio">I co-founded MySapienta, a school management platform for Ghana, and build AI research tools at Antipodean Labs / MCB.</p>
