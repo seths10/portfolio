@@ -9,9 +9,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: "Seth Addo | Field notes",
+  title: "Seth Addo",
   description: siteConfig.description,
-  icons: { icon: "/mark.svg" },
 };
 
 const geistSans = localFont({

@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "Seth Addo",
   url: "https://www.sethaddo.com",
   description:
-    "Field notes from Seth Addo, software engineer and co-founder in Ghana. AI for schools, research tools, connected devices and developer communities.",
+    "Seth Addo, software engineer and co-founder in Ghana, working on AI for schools, research tools, connected devices and developer communities.",
   links: {
     linkedin: "https://www.linkedin.com/in/seth-addo-034327190/",
     daily: "https://app.daily.dev/set_addo",
@@ -32,7 +32,7 @@ export function pageMetadata(path: string, title: string, description: string) {
       url: path,
       title: fullTitle,
       description,
-      siteName: "Seth Addo · Field notes",
+      siteName: "Seth Addo",
       images: [{ url: image, width: 1200, height: 630, alt: "Seth Addo, software engineer and co-founder" }],
     },
     twitter: { card: "summary_large_image" as const, title: fullTitle, description, images: [image] },

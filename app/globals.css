@@ -98,7 +98,7 @@ footer, .links, .brand, .bar, .more, .pill, .links a { display: flex; align-item
 footer, .bar { justify-content: space-between; gap: 20px; }
 .brand, footer strong { font-weight: 700; letter-spacing: -.055em; font-size: 23px; gap: 10px; }
 .more, .links a, .pill, summary { font-size: 15px; font-weight: 550; min-height: 44px; }
-.ink, .brand svg, [aria-current], .more, summary { color: var(--ink); }
+.ink, [aria-current], .more, summary { color: var(--ink); }
 .round { border: 1px solid var(--rule); width: 44px; height: 44px; display: grid; place-items: center; border-radius: 100%; }
 .links { gap: 24px; flex-wrap: wrap; }
 .links a, .more { gap: 5px; }

@@ -34,13 +34,8 @@ export function Masthead() {
 
   return (
     <header className="rail">
-      <Link href="/" className="brand" aria-label="Field notes by Seth Addo, home">
-        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden>
-          {[0, 30, 60, 90, 120, 150].map(angle => (
-            <path key={angle} transform={`rotate(${angle} 16 16)`} d="M16 0v32" stroke="currentColor" strokeWidth="4" />
-          ))}
-        </svg>
-        Field notes
+      <Link href="/" className="brand" aria-label="Seth Addo, home">
+        Seth Addo
       </Link>
       <nav aria-label="Main" className="rail-nav">
         <Links path={path} />

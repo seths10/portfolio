@@ -1,4 +1,4 @@
-# Seth Addo · Field notes
+# Seth Addo
 
 [www.sethaddo.com](https://www.sethaddo.com/) is a Next.js portfolio with an illustrated project index, experience timeline and community photo journal.
 
